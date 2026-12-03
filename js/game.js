@@ -78,11 +78,34 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       const per = getPeriod(hourNow()), spotId = state.spot, bait = useBait();
       let pool = SPECIES.filter(f => f.spots.includes(spotId) && (!f.only || f.only.includes(per)));
       if (!pool.length) pool = SPECIES.filter(f => f.spots.includes(spotId) && !f.only);
+      if (!pool.length) return null;
+
+      // Tire d'abord la rareté : le nombre d'espèces d'une rareté dans un spot
+      // ne doit pas modifier ses chances globales d'apparition.
       const base = { commune: 60, rare: 25, epique: 10, legendaire: 3 };
-      const ws = pool.map(f => base[f.rarity] * (f.rarity === "commune" ? 1 : 1 + 0.25 * bait) * (f.prefer && f.prefer.includes(per) ? 2 : 1));
-      let r = Math.random() * ws.reduce((a, b) => a + b, 0);
-      for (let i = 0; i < pool.length; i++) { r -= ws[i]; if (r <= 0) return pool[i]; }
-      return pool[pool.length - 1];
+      const baitMultiplier = 1 + 0.25 * bait;
+      const baitUpgradeLevel = (UPGRADES.find(up => up.id === "bait") || { level: 1 }).level;
+      const upgradeMultiplier = 1 + Math.max(0, baitUpgradeLevel - 1) * 0.1;
+      const availableRarities = Object.keys(base).filter(rarity => pool.some(f => f.rarity === rarity));
+      const rarityWeights = availableRarities.map(rarity =>
+        base[rarity] * (rarity === "commune" ? 1 : baitMultiplier * upgradeMultiplier)
+      );
+      let rarityRoll = Math.random() * rarityWeights.reduce((sum, weight) => sum + weight, 0);
+      let selectedRarity = availableRarities[availableRarities.length - 1];
+      for (let i = 0; i < availableRarities.length; i++) {
+        rarityRoll -= rarityWeights[i];
+        if (rarityRoll < 0) { selectedRarity = availableRarities[i]; break; }
+      }
+
+      // Une fois la rareté choisie, favorise les espèces adaptées à la période.
+      const candidates = pool.filter(f => f.rarity === selectedRarity);
+      const speciesWeights = candidates.map(f => f.prefer && f.prefer.includes(per) ? 2 : 1);
+      let speciesRoll = Math.random() * speciesWeights.reduce((sum, weight) => sum + weight, 0);
+      for (let i = 0; i < candidates.length; i++) {
+        speciesRoll -= speciesWeights[i];
+        if (speciesRoll < 0) return candidates[i];
+      }
+      return candidates[candidates.length - 1];
     }
 
     const SKINS = {
