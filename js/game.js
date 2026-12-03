@@ -1888,7 +1888,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       return { catches, record, night, legend, species: Object.keys(state.caughtFish).length, spots: Object.keys(state.unlockedSpots).length, boss: state.stats.bossWins, quests: state.stats.questsDone };
     }
 
-    const APP_VERSION = "1.0.37";   // garde le même numéro que VERSION dans sw.js
+    const APP_VERSION = "1.0.38";   // garde le même numéro que VERSION dans sw.js
     window.APP_VERSION = APP_VERSION;
     // Nettoyage des anciennes données locales du classement supprimé.
     try { ["peche_express_leaderboard_player_v1", "peche_express_leaderboard_pseudo_v1", "peche_express_leaderboard_pid_v1", "peche_express_leaderboard_queue_v1", "peche_express_leaderboard_profile_v1", "peche_express_home_top3_v1"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
