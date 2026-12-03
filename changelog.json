@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.0.38",
+    "date": "2026-12-03",
+    "notes": [
+      "Équilibrage des probabilités de capture : la rareté est tirée indépendamment du nombre d’espèces disponibles dans le spot.",
+      "Les préférences horaires influencent le choix de l’espèce sans modifier les chances globales de rareté.",
+      "L’amélioration Appâts Rares agit désormais sur les chances de capture des poissons non communs."
+    ]
+  },
+  {
     "version": "1.0.37",
     "date": "2026-11-17",
     "notes": [
