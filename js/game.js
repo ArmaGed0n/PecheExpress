@@ -186,7 +186,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
         gold: clampNumber(state.gold, 0, 0, 1000000000),
         level: clampNumber(state.level, 1, 1, 100000),
         xp: clampNumber(state.xp, 0, 0, 1000000000),
-        upgrades: UPGRADES.map(u => ({ id: u.id, level: clampNumber(u.level, 0, 0, u.maxLevel || 1000) })),
+        upgrades: UPGRADES.map(u => ({ id: u.id, level: clampNumber(u.level, 1, 1, u.maxLevel || 1000) })),
         skillUpgrades: SKILL_UPGRADES.map(u => ({ id: u.id, level: clampNumber(u.level, 0, 0, 1000) })),
         skins: Object.fromEntries(Object.entries(SKINS).map(([cat, list]) => [
           cat, list.map(s => ({ id: s.id, unlocked: !!s.unlocked }))
@@ -270,7 +270,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           if (Array.isArray(data.upgrades)) data.upgrades.slice(0, 200).forEach(savedU => {
             if (!isPlainObject(savedU) || typeof savedU.id !== "string") return;
             const u = UPGRADES.find(item => item.id === savedU.id);
-            if (u) u.level = Math.floor(clampNumber(savedU.level, 0, 0, u.maxLevel || 1000));
+            if (u) u.level = Math.floor(clampNumber(savedU.level, 1, 1, u.maxLevel || 1000));
           });
           if (Array.isArray(data.skillUpgrades)) data.skillUpgrades.slice(0, 200).forEach(savedU => {
             if (!isPlainObject(savedU) || typeof savedU.id !== "string") return;
