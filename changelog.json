@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.0.39",
+    "date": "2026-12-13",
+    "notes": [
+      "Équilibrage des chances légendaires selon le lieu : progression plus régulière entre les spots.",
+      "Bonus des appâts ajusté pour conserver leur intérêt sans rendre les poissons rares trop fréquents.",
+      "Amélioration Appâts Rares plafonnée au niveau 11 ; les anciennes sauvegardes sont automatiquement adaptées."
+    ]
+  },
+  {
     "version": "1.0.38",
     "date": "2026-12-03",
     "notes": [

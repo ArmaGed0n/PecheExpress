@@ -83,9 +83,14 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       // Tire d'abord la rareté : le nombre d'espèces d'une rareté dans un spot
       // ne doit pas modifier ses chances globales d'apparition.
       const base = { commune: 60, rare: 25, epique: 10, legendaire: 3 };
-      const baitMultiplier = 1 + 0.25 * bait;
-      const baitUpgradeLevel = (UPGRADES.find(up => up.id === "bait") || { level: 1 }).level;
-      const upgradeMultiplier = 1 + Math.max(0, baitUpgradeLevel - 1) * 0.1;
+      // Le poids légendaire varie légèrement selon la progression du lieu.
+      // Les autres poids restent constants ; les raretés absentes sont ignorées.
+      const legendaryWeightBySpot = { lac: 2.5, riviere: 2.8, recif: 3, glace: 3.2, mer: 3.5, abysse: 2.8 };
+      base.legendaire = legendaryWeightBySpot[spotId] || base.legendaire;
+      const baitMultiplier = 1 + 0.15 * bait;
+      const baitUpgrade = UPGRADES.find(up => up.id === "bait");
+      const baitUpgradeLevel = baitUpgrade ? baitUpgrade.level : 1;
+      const upgradeMultiplier = 1 + Math.min(10, Math.max(0, baitUpgradeLevel - 1)) * 0.1;
       const availableRarities = Object.keys(base).filter(rarity => pool.some(f => f.rarity === rarity));
       const rarityWeights = availableRarities.map(rarity =>
         base[rarity] * (rarity === "commune" ? 1 : baitMultiplier * upgradeMultiplier)
@@ -127,7 +132,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     };
 
     const UPGRADES = [
-      { id: "bait", name: "Appâts Rares", desc: "Attire des espèces plus précieuses", basePrice: 60, mult: 2.0, level: 1 }
+      { id: "bait", name: "Appâts Rares", desc: "Augmente les chances de poissons rares (bonus plafonné)", basePrice: 60, mult: 2.0, level: 1, maxLevel: 11 }
     ];
 
     const SKILL_UPGRADES = [
@@ -181,7 +186,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
         gold: clampNumber(state.gold, 0, 0, 1000000000),
         level: clampNumber(state.level, 1, 1, 100000),
         xp: clampNumber(state.xp, 0, 0, 1000000000),
-        upgrades: UPGRADES.map(u => ({ id: u.id, level: clampNumber(u.level, 0, 0, 1000) })),
+        upgrades: UPGRADES.map(u => ({ id: u.id, level: clampNumber(u.level, 1, 1, u.maxLevel || 1000) })),
         skillUpgrades: SKILL_UPGRADES.map(u => ({ id: u.id, level: clampNumber(u.level, 0, 0, 1000) })),
         skins: Object.fromEntries(Object.entries(SKINS).map(([cat, list]) => [
           cat, list.map(s => ({ id: s.id, unlocked: !!s.unlocked }))
@@ -265,7 +270,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           if (Array.isArray(data.upgrades)) data.upgrades.slice(0, 200).forEach(savedU => {
             if (!isPlainObject(savedU) || typeof savedU.id !== "string") return;
             const u = UPGRADES.find(item => item.id === savedU.id);
-            if (u) u.level = Math.floor(clampNumber(savedU.level, 0, 0, 1000));
+            if (u) u.level = Math.floor(clampNumber(savedU.level, 1, 1, u.maxLevel || 1000));
           });
           if (Array.isArray(data.skillUpgrades)) data.skillUpgrades.slice(0, 200).forEach(savedU => {
             if (!isPlainObject(savedU) || typeof savedU.id !== "string") return;
@@ -1574,14 +1579,16 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       UPGRADES.forEach((up, idx) => {
         const cost = Math.floor(up.basePrice * Math.pow(up.mult, up.level - 1));
         const div = document.createElement("div"); div.className = "shop-item";
-        div.innerHTML = `<div class="shop-item-info"><h4>${up.name} (Niv. ${up.level})</h4><p>${up.desc}</p></div><button class="buy-btn" ${state.gold < cost ? "disabled" : ""} onclick="buyUpgrade(${idx})">${cost} 🪙</button>`;
+        const maxed = up.maxLevel && up.level >= up.maxLevel;
+        div.innerHTML = `<div class="shop-item-info"><h4>${up.name} (Niv. ${up.level}${maxed ? " · MAX" : ""})</h4><p>${up.desc}</p></div><button class="buy-btn" ${state.gold < cost || maxed ? "disabled" : ""} onclick="buyUpgrade(${idx})">${maxed ? "MAX" : cost + " 🪙"}</button>`;
         container.appendChild(div);
       });
     }
 
     window.buyUpgrade = function(index) {
-      const up = UPGRADES[index]; const cost = Math.floor(up.basePrice * Math.pow(up.mult, up.level - 1));
-      if (state.gold >= cost) { state.gold -= cost; up.level += 1; saveGame(); updateHUD(); renderUpgradeItems(); }
+      const up = UPGRADES[index]; if (!up || (up.maxLevel && up.level >= up.maxLevel)) return;
+      const cost = Math.floor(up.basePrice * Math.pow(up.mult, up.level - 1));
+      if (state.gold >= cost) { state.gold -= cost; up.level = Math.min(up.maxLevel || Infinity, up.level + 1); saveGame(); updateHUD(); renderUpgradeItems(); }
     };
 
     function renderLevelUpgrades() {
@@ -1888,7 +1895,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       return { catches, record, night, legend, species: Object.keys(state.caughtFish).length, spots: Object.keys(state.unlockedSpots).length, boss: state.stats.bossWins, quests: state.stats.questsDone };
     }
 
-    const APP_VERSION = "1.0.38";   // garde le même numéro que VERSION dans sw.js
+    const APP_VERSION = "1.0.39";   // garde le même numéro que VERSION dans sw.js
     window.APP_VERSION = APP_VERSION;
     // Nettoyage des anciennes données locales du classement supprimé.
     try { ["peche_express_leaderboard_player_v1", "peche_express_leaderboard_pseudo_v1", "peche_express_leaderboard_pid_v1", "peche_express_leaderboard_queue_v1", "peche_express_leaderboard_profile_v1", "peche_express_home_top3_v1"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
