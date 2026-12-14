@@ -36,10 +36,10 @@
     <ellipse cx="75" cy="77" rx="4" ry="5" fill="#172334"/><ellipse cx="101" cy="77" rx="4" ry="5" fill="#172334"/>
     <circle cx="76" cy="75" r="1.5" fill="#fff"/><circle cx="102" cy="75" r="1.5" fill="#fff"/>
     <path d="M82 94Q89 99 96 94" fill="none" stroke="#9b5b4b" stroke-width="2.5" stroke-linecap="round"/>
-    ${pirate ? '<path d="M53 62Q88 46 123 62L116 72Q88 63 60 73Z" fill="#24283a" stroke="#c89a4d" stroke-width="4"/><path d="M52 56Q88 25 125 56L119 62H58Z" fill="#22283a" stroke="#c89a4d" stroke-width="4"/><path d="M88 46l5 8-5 8-5-8Z" fill="#eee2c9"/>' : ''}
-    ${cyber ? '<path d="M50 67Q88 27 126 67L118 75Q88 53 58 75Z" fill="#1b2e49" stroke="#53e5d7" stroke-width="4"/><path d="M61 75H115" stroke="#70fff0" stroke-width="5" stroke-linecap="round"/><path d="M70 77H106" stroke="#1b2940" stroke-width="2"/><circle cx="88" cy="55" r="5" fill="#b28aff"/>' : ''}
-    ${marine ? '<path d="M49 58Q88 35 127 58L119 67H57Z" fill="#f7f4e9" stroke="#367c99" stroke-width="4"/><path d="M48 64Q88 56 128 64L124 72Q88 67 52 73Z" fill="#347b9a"/><path d="M88 119V133" stroke="#e5c27b" stroke-width="4"/>' : ''}
-    ${!pirate && !cyber && !marine ? '<path d="M49 57Q88 29 127 57L119 66H57Z" fill="#f4f1e7" stroke="#6b8795" stroke-width="3"/><path d="M46 64Q88 54 130 64L126 73Q88 67 50 73Z" fill="#276d91" stroke="#173c59" stroke-width="3"/>' : ''}
+    ${pirate ? `<path d="M53 62Q88 46 123 62L116 72Q88 63 60 73Z" fill="#24283a" stroke="#c89a4d" stroke-width="4"/><path d="M52 56Q88 25 125 56L119 62H58Z" fill="#22283a" stroke="#c89a4d" stroke-width="4"/><path d="M88 46l5 8-5 8-5-8Z" fill="#eee2c9"/>' : ''}
+    ${cyber ? `<path d="M50 67Q88 27 126 67L118 75Q88 53 58 75Z" fill="#1b2e49" stroke="#53e5d7" stroke-width="4"/><path d="M61 75H115" stroke="#70fff0" stroke-width="5" stroke-linecap="round"/><path d="M70 77H106" stroke="#1b2940" stroke-width="2"/><circle cx="88" cy="55" r="5" fill="#b28aff"/>' : ''}
+    ${marine ? `<path d="M49 58Q88 35 127 58L119 67H57Z" fill="#f7f4e9" stroke="#367c99" stroke-width="4"/><path d="M48 64Q88 56 128 64L124 72Q88 67 52 73Z" fill="#347b9a"/><path d="M88 119V133" stroke="#e5c27b" stroke-width="4"/>' : ''}
+    ${!pirate && !cyber && !marine ? `<path d="M49 57Q88 29 127 57L119 66H57Z" fill="#f4f1e7" stroke="#6b8795" stroke-width="3"/><path d="M46 64Q88 54 130 64L126 73Q88 67 50 73Z" fill="#276d91" stroke="#173c59" stroke-width="3"/>' : ''}
     <path d="M69 126L88 139L107 126" fill="none" stroke="${cfg.trim}" stroke-width="3"/>
     <circle cx="88" cy="153" r="7" fill="url(#gold)" stroke="#8c693b" stroke-width="2"/><path d="M88 148V158M83 153H93" stroke="#7b5b2e" stroke-width="1.5"/>
     <path d="M48 145L61 157M128 145L115 157" stroke="${cfg.trim}" stroke-width="3" opacity=".8"/>
@@ -63,12 +63,12 @@
     <path d="M137 119Q159 92 197 99L221 132H143Z" fill="url(#deck)" stroke="#704e37" stroke-width="5"/>
     <path d="M154 104V77Q154 66 166 66H207Q220 66 220 80V119" fill="#d9e7e8" stroke="#536f7e" stroke-width="5"/>
     <path d="M162 78H211M162 93H211" stroke="#6b91a0" stroke-width="4"/>
-    ${sail ? '<path d="M225 105V16" stroke="#624a36" stroke-width="8"/><path d="M219 24L219 96L144 92Z" fill="#f1e8d1" stroke="#9c8765" stroke-width="4"/><path d="M232 30L232 94L300 91Z" fill="#d6b66e" stroke="#8b7149" stroke-width="4"/>' : ''}
-    ${kind === "boat_chalutier" ? '<path d="M282 92V35H354V95M285 43L351 43M292 50L344 86" fill="none" stroke="#d7e3df" stroke-width="7"/><path d="M354 44L392 83" stroke="#d7e3df" stroke-width="5"/>' : ''}
-    ${kind === "boat_kayak" ? '<path d="M61 112Q180 91 376 103" fill="none" stroke="#ffe0a2" stroke-width="6"/><ellipse cx="221" cy="109" rx="28" ry="9" fill="#102c42"/>' : ''}
-    ${kind === "boat_fantome" ? '<path d="M76 104Q115 67 150 104Q185 55 223 103Q269 60 302 102Q348 70 384 98" fill="none" stroke="#8df9e6" stroke-width="6" opacity=".75"/>' : ''}
-    ${kind === "boat_gold" ? '<path d="M70 108Q220 145 380 100" fill="none" stroke="#fff0b3" stroke-width="9"/><circle cx="224" cy="110" r="11" fill="#ffe5a0"/>' : ''}
-    ${kind === "boat_neon" ? '<path d="M45 103Q220 148 401 94" fill="none" stroke="#75fff0" stroke-width="5" opacity=".9"/><circle cx="220" cy="112" r="34" fill="none" stroke="#53f7e0" stroke-width="3" opacity=".5"/>' : ''}
+    ${sail ? `<path d="M225 105V16" stroke="#624a36" stroke-width="8"/><path d="M219 24L219 96L144 92Z" fill="#f1e8d1" stroke="#9c8765" stroke-width="4"/><path d="M232 30L232 94L300 91Z" fill="#d6b66e" stroke="#8b7149" stroke-width="4"/>' : ''}
+    ${kind === "boat_chalutier" ? `<path d="M282 92V35H354V95M285 43L351 43M292 50L344 86" fill="none" stroke="#d7e3df" stroke-width="7"/><path d="M354 44L392 83" stroke="#d7e3df" stroke-width="5"/>' : ''}
+    ${kind === "boat_kayak" ? `<path d="M61 112Q180 91 376 103" fill="none" stroke="#ffe0a2" stroke-width="6"/><ellipse cx="221" cy="109" rx="28" ry="9" fill="#102c42"/>' : ''}
+    ${kind === "boat_fantome" ? `<path d="M76 104Q115 67 150 104Q185 55 223 103Q269 60 302 102Q348 70 384 98" fill="none" stroke="#8df9e6" stroke-width="6" opacity=".75"/>' : ''}
+    ${kind === "boat_gold" ? `<path d="M70 108Q220 145 380 100" fill="none" stroke="#fff0b3" stroke-width="9"/><circle cx="224" cy="110" r="11" fill="#ffe5a0"/>' : ''}
+    ${kind === "boat_neon" ? `<path d="M45 103Q220 148 401 94" fill="none" stroke="#75fff0" stroke-width="5" opacity=".9"/><circle cx="220" cy="112" r="34" fill="none" stroke="#53f7e0" stroke-width="3" opacity=".5"/>' : ''}
     ${duck ? '<circle cx="365" cy="63" r="31" fill="#ffd43b" stroke="#a56b12" stroke-width="7"/><path d="M385 65Q420 58 429 76Q410 93 383 82Z" fill="#ff8a24" stroke="#a84f13" stroke-width="5"/><circle cx="373" cy="53" r="5" fill="#172033"/>' : ''}
     <path d="M69 137Q150 157 281 155" fill="none" stroke="${accent}" stroke-width="4" opacity=".8"/>
     </svg>`;
@@ -96,20 +96,21 @@
     <path d="M112 52Q131 18 164 35L150 62Z" fill="${p[1]}" stroke="#203b50" stroke-width="4"/>
     <path d="M115 128Q145 160 176 132L151 119Z" fill="${p[0]}" stroke="#203b50" stroke-width="4"/>
     <path d="${body}" fill="url(#b)" stroke="#203b50" stroke-width="5"/>
-    ${stripes ? '<path d="M91 52Q75 91 92 132M128 47Q111 91 130 137M166 52Q151 91 169 130" fill="none" stroke="${p[1]}" stroke-width="9" opacity=".82"/>' : ''}
-    ${id==="crabe" || id==="ecrevisse" ? '<path d="M75 122L57 151M99 133L91 158M163 132L172 158M188 119L205 145M61 88L37 70M61 97L32 105" stroke="${p[0]}" stroke-width="9" stroke-linecap="round"/>' : ''}
-    ${id==="pieuvre" || id==="kraken" ? '<path d="M82 126Q45 143 53 164M106 137Q81 163 94 172M140 139Q131 165 150 171M169 128Q198 148 190 166" fill="none" stroke="${p[0]}" stroke-width="12" stroke-linecap="round"/>' : ''}
-    ${id==="espadon" || id==="narval" ? '<path d="M197 85L239 64L207 99Z" fill="${p[1]}" stroke="#203b50" stroke-width="3"/>' : ''}
-    ${id==="baleine" || id==="beluga" ? '<path d="M94 127Q123 160 150 131" fill="none" stroke="${p[1]}" stroke-width="9"/><path d="M112 42Q126 28 142 42" fill="none" stroke="#fff" stroke-width="5" opacity=".6"/>' : ''}
+    ${stripes ? `<path d="M91 52Q75 91 92 132M128 47Q111 91 130 137M166 52Q151 91 169 130" fill="none" stroke="${p[1]}" stroke-width="9" opacity=".82"/>' : ''}
+    ${id==="crabe" || id==="ecrevisse" ? `<path d="M75 122L57 151M99 133L91 158M163 132L172 158M188 119L205 145M61 88L37 70M61 97L32 105" stroke="${p[0]}" stroke-width="9" stroke-linecap="round"/>' : ''}
+    ${id==="pieuvre" || id==="kraken" ? `<path d="M82 126Q45 143 53 164M106 137Q81 163 94 172M140 139Q131 165 150 171M169 128Q198 148 190 166" fill="none" stroke="${p[0]}" stroke-width="12" stroke-linecap="round"/>' : ''}
+    ${id==="espadon" || id==="narval" ? `<path d="M197 85L239 64L207 99Z" fill="${p[1]}" stroke="#203b50" stroke-width="3"/>' : ''}
+    ${id==="baleine" || id==="beluga" ? `<path d="M94 127Q123 160 150 131" fill="none" stroke="${p[1]}" stroke-width="9"/><path d="M112 42Q126 28 142 42" fill="none" stroke="#fff" stroke-width="5" opacity=".6"/>' : ''}
     <path d="M76 70Q121 44 175 68" fill="none" stroke="#fff" stroke-width="7" opacity=".24" stroke-linecap="round"/>
     <ellipse cx="126" cy="72" rx="48" ry="18" fill="url(#shine)" opacity=".55"/>
     <circle cx="187" cy="82" r="7" fill="#101e2b"/><circle cx="189" cy="80" r="2.5" fill="#fff"/>
     <path d="M204 105Q214 111 222 103" fill="none" stroke="#243d50" stroke-width="3" stroke-linecap="round"/>
-    ${rare ? '<path d="M72 38Q132 8 190 43" fill="none" stroke="#fff0bd" stroke-width="3" opacity=".8"/><circle cx="120" cy="28" r="3" fill="#fff0bd"/><circle cx="177" cy="37" r="2" fill="#fff0bd"/>' : ''}
+    ${rare ? `<path d="M72 38Q132 8 190 43" fill="none" stroke="#fff0bd" stroke-width="3" opacity=".8"/><circle cx="120" cy="28" r="3" fill="#fff0bd"/><circle cx="177" cy="37" r="2" fill="#fff0bd"/>' : ''}
     </svg>`;
   }
   ["char_classic","char_pirate","char_cyber","char_marin"].forEach(function(k){ S[k]=image(character(k)); });
   ["boat","boat_pneu","boat_viking","boat_pirate","boat_neon","boat_gold","boat_fantome","boat_chalutier","boat_kayak","boat_voilier"].forEach(function(k){ S[k]=image(boat(k)); });
+  S.boat_classic = S.boat;
   Object.keys(fish).forEach(function(id,i){ S["fish_"+id]=image(fishSvg(id,i)); });
 
   function scenery(ctx,w,y,day,spot,phase) {
