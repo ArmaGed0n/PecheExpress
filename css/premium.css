@@ -224,3 +224,121 @@ button:focus-visible, [role="button"]:focus-visible, input:focus-visible, textar
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Deuxième passe — scène, carnet de pêche et inventaire */
+#canvas-container { isolation: isolate; overflow: hidden; }
+#canvas-container::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(4,13,24,.10), transparent 22%, transparent 76%, rgba(3,12,22,.20)),
+    radial-gradient(ellipse at 50% 48%, transparent 48%, rgba(3,10,19,.20) 100%);
+}
+#gameCanvas { display: block; position: relative; z-index: 0; }
+#info-chips { gap: 9px; }
+#info-chips .info-chip { padding: 8px 13px; font-size: 12px; font-weight: 800; letter-spacing: .015em; }
+#hud-card { transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+#hud-card:hover { border-color: rgba(232,196,123,.48); box-shadow: 0 16px 36px rgba(0,0,0,.3), 0 0 22px rgba(111,212,207,.07); }
+#top-buttons .icon-btn { border-radius: 15px; }
+#skins-btn.bag-btn { border: 1px solid rgba(232,196,123,.42); }
+
+/* Carnet illustré : les sprites originaux du jeu restent utilisés */
+#dex-head .dx-sum {
+  border: 1px solid rgba(111,212,207,.22);
+  background: radial-gradient(ellipse at 0 0, rgba(111,212,207,.12), transparent 60%),
+              linear-gradient(145deg, rgba(20,43,62,.98), rgba(7,19,32,.98));
+  box-shadow: 0 12px 26px rgba(0,0,0,.18);
+}
+#dex-head .dx-sum-top { color: #b7c8d3; }
+#dex-head .dx-sum-top b { color: var(--px-gold-bright); }
+#dex-head .dx-bar, #dex-head .dx-bar i { border-radius: 999px; }
+#dex-head .dx-bar { background: rgba(255,255,255,.09); overflow: hidden; }
+#dex-head .dx-bar i { background: linear-gradient(90deg, #5abbb9, #e8c47b); }
+#dex-head .dx-chip {
+  border: 1px solid rgba(183,213,230,.16);
+  border-radius: 999px;
+  background: rgba(255,255,255,.045);
+  color: #c4d2dc;
+  transition: .18s ease;
+}
+#dex-head .dx-chip.active {
+  color: #142638; border-color: transparent;
+  background: linear-gradient(110deg, #d8b66f, #f0d79d);
+}
+#dex-items .dx-card {
+  position: relative; overflow: hidden;
+  border: 1px solid rgba(183,213,230,.15);
+  border-radius: 19px;
+  background: linear-gradient(150deg, rgba(22,45,65,.96), rgba(7,20,34,.98));
+  box-shadow: 0 10px 24px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.045);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+#dex-items .dx-card::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(111,212,207,.65), transparent);
+  opacity: .7;
+}
+#dex-items .dx-card:active { transform: scale(.975); }
+#dex-items .dx-card.r-rare { border-color: rgba(104,169,216,.48); }
+#dex-items .dx-card.r-epique { border-color: rgba(165,129,230,.55); }
+#dex-items .dx-card.r-legendaire {
+  border-color: rgba(232,196,123,.72);
+  background: radial-gradient(ellipse at 50% 0, rgba(232,196,123,.14), transparent 65%),
+              linear-gradient(150deg, rgba(35,47,60,.98), rgba(12,21,32,.99));
+  box-shadow: 0 0 22px rgba(232,196,123,.09), 0 10px 24px rgba(0,0,0,.2);
+}
+#dex-items .dx-img {
+  min-height: 92px; display: grid; place-items: center;
+  border-radius: 14px; margin-bottom: 8px;
+  background: radial-gradient(ellipse, rgba(111,212,207,.12), transparent 72%);
+}
+#dex-items .dx-img .fish-img {
+  max-height: 82px; width: auto; max-width: 100%;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,.4));
+  transition: transform .22s ease;
+}
+#dex-items .dx-card:not(.locked):hover .dx-img .fish-img { transform: translateY(-3px) scale(1.05); }
+#dex-items .dx-name { color: #f3f7fa; font-weight: 850; }
+#dex-items .dx-rar { border-radius: 999px; letter-spacing: .08em; }
+#dex-items .dx-stats { color: #9eb1c1; }
+
+/* Récompense de capture : mise en valeur des illustrations existantes */
+#catch-modal .fish-card {
+  border: 1px solid rgba(232,196,123,.48);
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(111,212,207,.16), transparent 48%),
+    linear-gradient(155deg, rgba(20,43,62,.99), rgba(5,16,28,.99));
+  box-shadow: 0 24px 70px rgba(0,0,0,.48), 0 0 36px rgba(232,196,123,.10);
+}
+#catch-emoji { min-height: 150px; display: grid; place-items: center; }
+#catch-emoji .fish-img { max-height: 190px; width: auto; filter: drop-shadow(0 14px 20px rgba(0,0,0,.4)); animation: px-catch-reveal .55s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes px-catch-reveal {
+  from { opacity: 0; transform: translateY(14px) scale(.82); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Aperçu et cartes d'équipement */
+#skins-items .inv-preview {
+  border: 1px solid rgba(232,196,123,.25);
+  box-shadow: 0 14px 30px rgba(0,0,0,.22);
+  background: linear-gradient(145deg, rgba(22,44,64,.96), rgba(7,19,32,.98));
+}
+#skins-items .inv-tab {
+  border-color: rgba(183,213,230,.14);
+  background: rgba(255,255,255,.04);
+  color: #aebfca;
+}
+#skins-items .inv-tab.active {
+  color: #f5d99a; border-color: rgba(232,196,123,.52);
+  background: rgba(232,196,123,.10);
+  box-shadow: inset 0 0 0 1px rgba(232,196,123,.08);
+}
+#skins-items .inv-grid > * {
+  border-color: rgba(183,213,230,.15);
+  border-radius: 17px;
+}
+#skins-items .inv-note { color: #a8bac6; line-height: 1.5; }
+
+@media (prefers-reduced-motion: reduce) {
+  #catch-emoji .fish-img { animation: none; }
+}
