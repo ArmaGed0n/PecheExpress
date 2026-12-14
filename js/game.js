@@ -591,6 +591,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       ctx.fillStyle = isSun ? "#ffe29a" : "#fff8e7"; ctx.beginPath(); ctx.arc(moonX, moonY, isSun ? 26 : 22, 0, Math.PI * 2); ctx.fill();
       if (!isSun) { ctx.fillStyle = "#f3e5ab"; ctx.beginPath(); ctx.arc(moonX - 5, moonY + 4, 5, 0, Math.PI * 2); ctx.fill(); }
       drawHorizon(ctx, dW, waterLineY, day);
+      if (window.PremiumArt) window.PremiumArt.drawHorizon(ctx, dW, waterLineY, day, state.spot, waveOffset);
 
       // Water & Underwater
       const waterGrad = ctx.createLinearGradient(0, waterLineY, 0, dH);
@@ -598,6 +599,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       waterGrad.addColorStop(0, rgb(wc[0])); waterGrad.addColorStop(0.35, rgb(wc[1])); waterGrad.addColorStop(1, rgb(wc[2]));
       ctx.fillStyle = waterGrad; ctx.fillRect(0, waterLineY, dW, dH - waterLineY);
       drawUnderwater(ctx, dW, dH, waterLineY, day);
+      if (window.PremiumArt) window.PremiumArt.drawUnderwater(ctx, dW, dH, waterLineY, state.spot, waveOffset);
 
       // Rays
       ctx.save();
