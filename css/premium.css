@@ -342,3 +342,49 @@ button:focus-visible, [role="button"]:focus-visible, input:focus-visible, textar
 @media (prefers-reduced-motion: reduce) {
   #catch-emoji .fish-img { animation: none; }
 }
+
+
+/* Phase 2 — finition du menu Profil */
+#profile-modal .modal-title { display:flex; align-items:center; gap:7px; }
+#profile-modal .modal-body { gap:14px; padding:2px 3px 14px 0; }
+#profile-modal .inv-tabs { position:sticky; top:0; z-index:5; padding:5px; margin:-2px -3px 2px 0; border:1px solid rgba(183,213,230,.12); border-radius:17px; background:rgba(7,18,31,.94); backdrop-filter:blur(14px); }
+#profile-modal .inv-tab { min-height:58px; border-radius:12px; color:#aebfca; transition:background .18s ease,border-color .18s ease,transform .18s ease; }
+#profile-modal .inv-tab img { width:30px; height:26px; }
+#profile-modal .inv-tab.active { color:#f5d99a; border-color:rgba(232,196,123,.55); background:linear-gradient(145deg,rgba(232,196,123,.16),rgba(111,212,207,.07)); box-shadow:inset 0 0 0 1px rgba(232,196,123,.08); }
+#profile-modal .pf-card { min-height:126px; border-radius:20px; border-color:color-mix(in srgb,var(--rc) 52%,rgba(183,213,230,.2)); background:linear-gradient(145deg,rgba(22,45,65,.92),rgba(7,19,32,.97)); box-shadow:0 14px 30px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.06); }
+#profile-modal .pf-avwrap { filter:drop-shadow(0 7px 12px rgba(0,0,0,.35)); }
+#profile-modal .pf-name { font-size:clamp(19px,5vw,25px); }
+#profile-modal .pf-lvl, #profile-modal .pf-tile, #profile-modal .pf-best { border-color:rgba(183,213,230,.15); background:linear-gradient(150deg,rgba(22,45,65,.82),rgba(7,19,32,.9)); }
+#profile-modal .pf-tile { min-height:88px; justify-content:center; border-radius:15px; }
+#profile-modal .pf-tile span { color:#afc0cc; font-size:11px; }
+#profile-modal .pf-sec { color:#e4c783; letter-spacing:1.15px; font-size:11px; padding-bottom:5px; border-bottom:1px solid rgba(183,213,230,.12); }
+#profile-modal .pf-pick { min-height:88px; padding:10px 6px 8px; border-radius:15px; border-color:rgba(183,213,230,.16); background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(5,16,28,.48)); transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease; }
+#profile-modal .pf-pick:not(.lock):active { transform:scale(.97); }
+#profile-modal .pf-pick:not(.lock):hover { border-color:rgba(111,212,207,.5); }
+#profile-modal .pf-pick.on { border-color:#6fd4cf; background:linear-gradient(145deg,rgba(111,212,207,.16),rgba(232,196,123,.07)); box-shadow:inset 0 0 0 1px rgba(111,212,207,.13),0 5px 16px rgba(0,0,0,.16); }
+#profile-modal .pf-pick.on small { color:#8ce4d9; }
+#profile-modal .pf-pick.lock { border-style:dashed; background:rgba(255,255,255,.025); }
+#profile-modal .pf-pick b { font-size:12px; }
+#profile-modal .pf-pick small { font-size:10.5px; }
+#profile-modal .pf-pick.ban { min-height:0; }
+#profile-modal .set-row, #profile-modal .set-toggle, #profile-modal .imp-box { border-color:rgba(183,213,230,.16); background:linear-gradient(145deg,rgba(22,45,65,.72),rgba(7,19,32,.88)); }
+#profile-modal .set-toggle.on { border-color:rgba(111,212,207,.5); }
+#profile-modal .pf-edit input { border-color:rgba(111,212,207,.38); background:rgba(4,13,24,.82); }
+#profile-modal .pf-edit button { background:linear-gradient(135deg,#e8c47b,#f4dca6); color:#172638; }
+#profile-modal .set-tests button { min-height:42px; border-radius:12px; border-color:rgba(183,213,230,.16); background:rgba(255,255,255,.055); }
+#profile-modal .pf-pick:focus-visible, #profile-modal .inv-tab:focus-visible, #profile-modal .pf-pencil:focus-visible, #profile-modal .set-toggle:focus-visible { outline:2px solid var(--px-aqua); outline-offset:3px; }
+@media (max-width:380px) {
+  #profile-modal .modal-body { gap:11px; }
+  #profile-modal .inv-tabs { gap:5px; }
+  #profile-modal .inv-tab { min-height:54px; font-size:10px; }
+  #profile-modal .inv-tab img { width:26px; height:23px; }
+  #profile-modal .pf-card { gap:10px; padding:11px; }
+  #profile-modal .pf-avwrap .pf-badge { width:35px; }
+  #profile-modal .pf-pickgrid { gap:6px; }
+  #profile-modal .pf-pick { padding-left:3px; padding-right:3px; }
+  #profile-modal .pf-grid { gap:6px; }
+  #profile-modal .pf-tile { padding:8px 2px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #profile-modal .inv-tab, #profile-modal .pf-pick { transition:none; }
+}

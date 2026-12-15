@@ -1398,7 +1398,12 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     const openProfileFromHud = () => { renderProfile(); profileModal.classList.add("active"); playSound("ui"); };
     hudCard.onclick = openProfileFromHud;
     hudCard.onkeydown = e => { if ((e.key === "Enter" || e.key === " ") && e.target === hudCard) { e.preventDefault(); openProfileFromHud(); } };
-    document.getElementById("close-profile").onclick = () => profileModal.classList.remove("active");
+    const closeProfile = () => profileModal.classList.remove("active");
+    document.getElementById("close-profile").onclick = closeProfile;
+    profileModal.addEventListener("click", e => { if (e.target === profileModal) closeProfile(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && profileModal.classList.contains("active")) closeProfile();
+    });
 
     document.getElementById("level-btn").onclick = (e) => {
       e.stopPropagation();
