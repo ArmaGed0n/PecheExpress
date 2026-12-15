@@ -89,7 +89,7 @@
     var round = ["globe","carpe","demoiselle"].indexOf(id)>=0;
     var body = round ? 'M54 91Q59 35 132 35Q199 34 218 91Q198 147 132 145Q59 144 54 91Z' : long ? 'M42 91Q82 42 174 53Q209 59 222 91Q199 123 174 129Q82 140 42 91Z' : 'M48 91Q60 43 133 43Q197 43 218 91Q197 139 133 139Q60 139 48 91Z';
     var tail = long ? 'M48 91L12 54L18 91L12 128Z' : 'M53 91L16 57L24 91L16 125Z';
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" viewBox="0 0 240 180" preserveAspectRatio="xMidYMid meet">
     <defs><linearGradient id="b" x2=".15" y2="1"><stop stop-color="${p[1]}"/><stop offset=".48" stop-color="${p[0]}"/><stop offset="1" stop-color="#203b50"/></linearGradient><radialGradient id="shine"><stop stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
     <ellipse cx="125" cy="150" rx="78" ry="8" fill="#071827" opacity=".18"/>
     <path d="${tail}" fill="${p[0]}" stroke="#203b50" stroke-width="5" stroke-linejoin="round"/>
