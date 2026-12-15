@@ -69,7 +69,7 @@
     ${kind === "boat_fantome" ? `<path d="M76 104Q115 67 150 104Q185 55 223 103Q269 60 302 102Q348 70 384 98" fill="none" stroke="#8df9e6" stroke-width="6" opacity=".75"/>` : ""}
     ${kind === "boat_gold" ? `<path d="M70 108Q220 145 380 100" fill="none" stroke="#fff0b3" stroke-width="9"/><circle cx="224" cy="110" r="11" fill="#ffe5a0"/>` : ""}
     ${kind === "boat_neon" ? `<path d="M45 103Q220 148 401 94" fill="none" stroke="#75fff0" stroke-width="5" opacity=".9"/><circle cx="220" cy="112" r="34" fill="none" stroke="#53f7e0" stroke-width="3" opacity=".5"/>` : ""}
-    ${duck ? '<circle cx="365" cy="63" r="31" fill="#ffd43b" stroke="#a56b12" stroke-width="7"/><path d="M385 65Q420 58 429 76Q410 93 383 82Z" fill="#ff8a24" stroke="#a84f13" stroke-width="5"/><circle cx="373" cy="53" r="5" fill="#172033"/>` : ""}
+    ${duck ? '<circle cx="365" cy="63" r="31" fill="#ffd43b" stroke="#a56b12" stroke-width="7"/><path d="M385 65Q420 58 429 76Q410 93 383 82Z" fill="#ff8a24" stroke="#a84f13" stroke-width="5"/><circle cx="373" cy="53" r="5" fill="#172033"/>' : ""}
     <path d="M69 137Q150 157 281 155" fill="none" stroke="${accent}" stroke-width="4" opacity=".8"/>
     </svg>`;
   }
