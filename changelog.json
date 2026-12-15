@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.0.38",
+    "date": "2026-12-15",
+    "notes": [
+      "Phase 2 : nouvelle direction artistique vectorielle pour les personnages, bateaux et poissons, avec décors enrichis selon la zone de pêche.",
+      "Menu Profil : onglets, cartes de personnalisation, choix équipés et éléments verrouillés plus lisibles sur mobile et ordinateur.",
+      "Profil : fermeture possible avec le bouton, un clic sur l'arrière-plan ou la touche Échap.",
+      "Service worker : cache versionné et préchargement des feuilles premium et des nouveaux graphismes."
+    ]
+  },
+  {
     "version": "1.0.37",
     "date": "2026-11-17",
     "notes": [
