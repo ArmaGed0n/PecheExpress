@@ -388,3 +388,41 @@ button:focus-visible, [role="button"]:focus-visible, input:focus-visible, textar
 @media (prefers-reduced-motion:reduce) {
   #profile-modal .inv-tab, #profile-modal .pf-pick { transition:none; }
 }
+
+
+/* 1.0.39 — affichage fiable des poissons dans le carnet et les vues compactes */
+.fish-visual {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+}
+.fish-visual .fish-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.fish-visual .fish-fallback {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5em;
+  min-height: 1.5em;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+#dex-items .dx-img .fish-visual {
+  width: 100%;
+  height: 100%;
+  min-height: 92px;
+}
+#dex-items .dx-img .fish-visual .fish-img {
+  max-height: 82px;
+}
+#dex-items .dx-img .fish-visual .fish-fallback {
+  font-size: 3.25rem;
+}

@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.0.39",
+    "date": "2026-12-15",
+    "notes": [
+      "Correction de l’affichage des poissons dans le carnet, l’inventaire et les vues de capture : SVG avec dimensions intrinsèques explicites et solution de repli emoji si le navigateur ne charge pas l’image.",
+      "Amélioration de la compatibilité Safari iOS pour les illustrations vectorielles des poissons.",
+      "Version de l’application et cache du service worker mis à jour en 1.0.39."
+    ]
+  },
+  {
     "version": "1.0.38",
     "date": "2026-12-15",
     "notes": [
