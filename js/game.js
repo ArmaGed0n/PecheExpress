@@ -718,7 +718,9 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     function fishIcon(f, px) {
       const im = (window.SPRITES || {})["fish_" + f.id];
       if (!im || !im.src) return f.emoji;
-      return `<img class="fish-img" alt="${f.name}" src="${im.src}"` + (px ? ` style="width:${px}px"` : "") + `>`;
+      const size = px ? ` style="width:${px}px"` : "";
+      // Safari iOS peut ne pas décoder immédiatement les SVG embarqués : prévoir un repli visible.
+      return `<span class="fish-visual"><img class="fish-img" alt="${f.name}" src="${im.src}" loading="eager" decoding="async"${size} onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><span class="fish-fallback" aria-hidden="true">${f.emoji || "🐟"}</span></span>`;
     }
 
     const spriteAlphaBoundsCache = new WeakMap();
