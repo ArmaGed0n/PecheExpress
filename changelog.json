@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.0.44",
+    "date": "2026-12-19",
+    "notes": [
+      "Personnage redessiné en vraie pose assise, avec bras avancés et main mieux raccordée à la canne.",
+      "Finition des coques et des ponts de bateaux, avec détails de bordage et d'assise.",
+      "Menus et cartes d'équipement affinés pour une présentation tactile plus lisible.",
+      "Gameplay, prix, bonus, progression et format des sauvegardes conservés."
+    ]
+  },
+  {
     "version": "1.0.43",
     "date": "2026-12-19",
     "notes": [
