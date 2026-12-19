@@ -789,17 +789,17 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       }
 
       // pêcheur (176x224 px = 44x56 unités, origine -22,-62)
-      ctx.drawImage(charImg, boatX - 22, actorY - 62, 44, 56);
+      ctx.drawImage(charImg, boatX - 24, actorY - 66, 48, 60);
 
       // canne : base dans la main, bout qui plie pendant le combat
-      const baseX = boatX + 10.8, baseY = actorY - 17.2;
+      const baseX = boatX + 12.8, baseY = actorY - 22.5;
       let tipX = boatX + 41, tipY = actorY - 50;
       if (state.phase === "REELING") {
         const bend = (state.tension / 100) * 18;
         tipX -= bend * 0.4;
         tipY += bend;
       }
-      const c1x = baseX + 19.5, c1y = baseY - 22;   // la base reste raide, le bout plie
+      const c1x = baseX + 18.5, c1y = baseY - 20;   // la base reste raide, le bout plie
       const bz = (t) => {
         const u = 1 - t;
         return {
