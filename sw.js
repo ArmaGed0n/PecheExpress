@@ -1,7 +1,7 @@
 /* Service worker de Pêche Express.
    >>> À CHAQUE MISE À JOUR : change le numéro de VERSION ci-dessous (ex. 1.0.4). <<<
    (Même si tu l'oublies, le jeu détecte tout de même les fichiers modifiés grâce à la « signature » ci-dessous.) */
-const VERSION = "1.0.43";
+const VERSION = "1.0.44";
 const CACHE = "peche-express-" + VERSION;
 // fichiers indispensables : si l'un manque, la nouvelle version n'est PAS installée (l'ancienne continue de marcher)
 const CORE = ["./", "./index.html", "./css/style.css", "./css/premium.css", "./js/sprites.js", "./js/premium-art.js", "./js/game.js", "./js/changelog.js", "./js/pwa.js", "./manifest.webmanifest", "./changelog.json"];
