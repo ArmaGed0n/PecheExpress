@@ -446,3 +446,25 @@ button:focus-visible, [role="button"]:focus-visible, input:focus-visible, textar
   image-rendering: auto;
   filter: drop-shadow(0 6px 5px rgba(0,0,0,.24));
 }
+
+
+/* 1.0.43 — interface tactile illustrée */
+:root{--px-coral:#ff956b;--px-sky:#43c9ed;--px-violet:#9c83f4}
+button,.icon-btn,.btn-main,.buy-btn,.filter-btn,.inv-tab,.pf-pick{-webkit-tap-highlight-color:transparent;transition:transform .16s ease,box-shadow .18s ease,filter .18s ease,border-color .18s ease}
+#top-buttons .icon-btn,.icon-btn{border:2px solid rgba(133,222,244,.5);border-radius:16px;background:linear-gradient(155deg,#1d7197,#124463 58%,#0b2b48);box-shadow:0 5px 0 #071c32,0 9px 16px rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.25);color:#fff}
+#top-buttons .icon-btn:hover,.icon-btn:hover{border-color:#b7f4ff;filter:brightness(1.12);transform:translateY(-1px)}
+#top-buttons .icon-btn:active,.icon-btn:active{transform:translateY(3px) scale(.98);box-shadow:0 2px 0 #071c32,inset 0 2px 5px rgba(0,0,0,.25)}
+#action-btn-container .btn-main,.btn-main,.buy-btn{position:relative;overflow:hidden;border:2px solid #fff0c1;border-radius:18px;background:linear-gradient(180deg,#ffdc82,#ffb94e 58%,#e98a32);color:#493016;text-shadow:0 1px rgba(255,255,255,.45);box-shadow:0 6px 0 #985323,0 11px 20px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.55);font-weight:950}
+#action-btn-container .btn-main:active,.btn-main:active,.buy-btn:active{transform:translateY(4px) scale(.99);box-shadow:0 2px 0 #985323,inset 0 2px 4px rgba(0,0,0,.16)}
+.modal-header{background:linear-gradient(135deg,#145b83,#0b2c4b 72%);border-bottom:2px solid rgba(67,201,237,.45)}
+.modal-title{color:#fff1cf;text-shadow:0 2px 0 rgba(0,0,0,.22)}
+.close-btn{border:2px solid rgba(255,255,255,.28);border-radius:13px;background:linear-gradient(145deg,#347e9f,#174564);box-shadow:0 3px 0 #09263e}
+.filter-btn,.inv-tab{border:1px solid rgba(126,213,239,.28);border-radius:14px;background:linear-gradient(155deg,rgba(31,75,105,.95),rgba(10,31,53,.98));color:#e7f7ff;font-weight:800;box-shadow:0 3px 0 rgba(2,13,27,.6)}
+.filter-btn.active,.inv-tab.active{border-color:#fff0b7;background:linear-gradient(180deg,#ffe39a,#f3ad50);color:#493016;box-shadow:0 3px 0 #98602e,0 6px 12px rgba(0,0,0,.2)}
+#shop-items .cs,#skins-items .inv-grid>*,#dex-items .dx-card{border:1px solid rgba(113,216,240,.3);background:linear-gradient(155deg,rgba(26,69,99,.98),rgba(7,25,44,.99));box-shadow:0 7px 0 rgba(3,14,28,.55),0 12px 24px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08)}
+#skins-items .inv-preview{border:2px solid rgba(91,211,239,.45);border-radius:20px;background:radial-gradient(ellipse at 50% 0,rgba(67,201,237,.18),transparent 65%),linear-gradient(155deg,#174766,#081e36)}
+#skins-items img[data-sprite]{object-fit:contain;filter:drop-shadow(0 8px 7px rgba(0,0,0,.38))}
+#skins-items .inv-grid>*:active,#skins-items .inv-tab:active,.filter-btn:active{transform:translateY(2px) scale(.985)}
+#skins-items .inv-note{color:#c0d8e6;line-height:1.5}
+button:disabled,.buy-btn:disabled{filter:grayscale(.45);opacity:.58;box-shadow:none}
+@media(max-width:380px){#top-buttons .icon-btn,.icon-btn{border-radius:13px}#action-btn-container .btn-main,.btn-main{min-height:60px;border-radius:16px}}
