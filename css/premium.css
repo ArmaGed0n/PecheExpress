@@ -426,3 +426,13 @@ button:focus-visible, [role="button"]:focus-visible, input:focus-visible, textar
 #dex-items .dx-img .fish-visual .fish-fallback {
   font-size: 3.25rem;
 }
+
+
+/* 1.0.40 — finitions des personnages 2D */
+#inventory-modal .item-card img,
+#profile-modal .avatar-preview img,
+#profile-modal .profile-avatar img {
+  image-rendering: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,.24));
+}
