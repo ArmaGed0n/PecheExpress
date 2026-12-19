@@ -10,57 +10,49 @@
   }
   function character(kind) {
     var p = {
-      char_classic:{coat:"#167b96",dark:"#12445e",trim:"#ffd36e",accent:"#f36f4f",skin:"#f4c49b",hair:"#4a3028",cap:"#f5f2e8"},
-      char_pirate:{coat:"#33405d",dark:"#1c263d",trim:"#f5bd54",accent:"#cf4c55",skin:"#e8b18b",hair:"#302331",cap:"#29263b"},
-      char_cyber:{coat:"#293c5c",dark:"#172b45",trim:"#5af0dc",accent:"#a477ff",skin:"#edbd9c",hair:"#302c49",cap:"#1d3451"},
-      char_marin:{coat:"#f4f1e7",dark:"#b9d1d6",trim:"#327e9e",accent:"#e96b58",skin:"#f4c49b",hair:"#4a3028",cap:"#f8f6eb"}
-    }[kind] || {coat:"#167b96",dark:"#12445e",trim:"#ffd36e",accent:"#f36f4f",skin:"#f4c49b",hair:"#4a3028",cap:"#f5f2e8"};
+      char_classic:{coat:"#167fa0",dark:"#123d59",trim:"#ffd36e",accent:"#f36f4f",skin:"#f4c49b",hair:"#4a3028"},
+      char_pirate:{coat:"#b7463e",dark:"#542d35",trim:"#ffd06a",accent:"#25334b",skin:"#e8b18b",hair:"#302331"},
+      char_cyber:{coat:"#293c68",dark:"#172b45",trim:"#5af0dc",accent:"#a477ff",skin:"#edbd9c",hair:"#302c49"},
+      char_marin:{coat:"#f4f1e7",dark:"#244b68",trim:"#327e9e",accent:"#e96b58",skin:"#f4c49b",hair:"#d9d5c9"}
+    }[kind] || {coat:"#167fa0",dark:"#123d59",trim:"#ffd36e",accent:"#f36f4f",skin:"#f4c49b",hair:"#4a3028"};
     var pirate=kind==="char_pirate", cyber=kind==="char_cyber", marine=kind==="char_marin";
     return `<svg xmlns="http://www.w3.org/2000/svg" width="176" height="224" viewBox="0 0 176 224">
     <defs>
-      <linearGradient id="face" x2=".15" y2="1"><stop stop-color="#ffe2c4"/><stop offset="1" stop-color="${p.skin}"/></linearGradient>
-      <linearGradient id="shirt" x2="0" y2="1"><stop stop-color="${p.coat}"/><stop offset="1" stop-color="${p.dark}"/></linearGradient>
-      <linearGradient id="boot" x2="0" y2="1"><stop stop-color="#dca56d"/><stop offset="1" stop-color="#70452e"/></linearGradient>
-      <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3"/></filter>
+      <linearGradient id="skin" x2=".15" y2="1"><stop stop-color="#ffe8cf"/><stop offset="1" stop-color="${p.skin}"/></linearGradient>
+      <linearGradient id="jacket" x2="0" y2="1"><stop stop-color="${p.coat}"/><stop offset="1" stop-color="${p.dark}"/></linearGradient>
+      <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0b7"/><stop offset="1" stop-color="${p.trim}"/></linearGradient>
+      <filter id="soft" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3"/></filter>
     </defs>
-    <ellipse cx="88" cy="215" rx="43" ry="5" fill="#061827" opacity=".28" filter="url(#shadow)"/>
-    <!-- jambes et chaussures, légèrement écartées pour une assise stable -->
-    <path d="M66 166L62 198Q61 204 68 205H82L87 174Z" fill="#26394d" stroke="#14283b" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M91 174L94 205H108Q116 204 113 198L108 166Z" fill="#26394d" stroke="#14283b" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M60 198Q72 195 84 201L85 213H54Q53 205 60 198Z" fill="url(#boot)" stroke="#65412d" stroke-width="3"/>
-    <path d="M94 201Q106 195 117 199Q123 205 120 213H93Z" fill="url(#boot)" stroke="#65412d" stroke-width="3"/>
-    <path d="M60 207H82M99 207H116" stroke="#ffe0a6" stroke-width="2.5" opacity=".8"/>
-    <!-- bras derrière le torse, mains visibles sur les côtés -->
-    <path d="M54 119Q34 124 30 148Q27 164 43 172Q52 176 59 164L53 154Q47 149 53 140L66 139Z" fill="url(#face)" stroke="#9e684e" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M122 119Q142 124 146 148Q149 164 133 172Q124 176 117 164L123 154Q129 149 123 140L110 139Z" fill="url(#face)" stroke="#9e684e" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M38 160Q45 166 51 160M138 160Q131 166 125 160" fill="none" stroke="#c98765" stroke-width="2.5" stroke-linecap="round"/>
-    <!-- veste courte et volumineuse -->
-    <path d="M54 113Q65 103 77 104H99Q113 104 122 114L132 178Q111 190 88 190Q65 190 44 178Z" fill="url(#shirt)" stroke="#14283b" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M68 109L88 141L108 109L121 124L108 161H68L55 124Z" fill="${marine?"#f8f4e8":p.coat}" stroke="${p.trim}" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M78 141H98L104 184H72Z" fill="${p.accent}" stroke="${p.dark}" stroke-width="3"/>
-    <path d="M88 147V177" stroke="#fff4d8" stroke-width="2.5" opacity=".6"/>
-    <path d="M58 120L70 132L77 139M118 120L106 132L99 139" fill="none" stroke="#fff4d8" stroke-width="3" opacity=".65"/>
-    <path d="M57 116Q69 108 77 108L88 137L68 132Z" fill="${p.trim}" stroke="${p.dark}" stroke-width="2"/>
-    <path d="M119 116Q107 108 99 108L88 137L108 132Z" fill="${p.trim}" stroke="${p.dark}" stroke-width="2"/>
-    <circle cx="88" cy="157" r="7" fill="#fff0bd" stroke="#7b603a" stroke-width="2.5"/><path d="M88 152V162M83 157H93" stroke="#7b603a" stroke-width="1.8"/>
-    <path d="M51 177Q88 189 125 177" fill="none" stroke="${p.trim}" stroke-width="3.5" opacity=".9"/>
-    <!-- cou, oreilles et grande tête expressive -->
-    <path d="M77 101V118Q88 128 99 118V101Z" fill="url(#face)" stroke="#a56e50" stroke-width="2.5"/>
-    <circle cx="51" cy="75" r="10" fill="url(#face)" stroke="#a56e50" stroke-width="2.5"/><circle cx="125" cy="75" r="10" fill="url(#face)" stroke="#a56e50" stroke-width="2.5"/>
-    <ellipse cx="88" cy="75" rx="38" ry="44" fill="url(#face)" stroke="#a56e50" stroke-width="3.5"/>
-    <path d="M51 73Q49 35 88 31Q127 35 125 73Q116 57 99 56Q72 53 51 73Z" fill="${p.hair}"/>
-    <path d="M58 86Q65 93 75 91M101 91Q111 93 118 86" fill="none" stroke="#d49470" stroke-width="2.5" opacity=".55"/>
-    <ellipse cx="74" cy="76" rx="5.2" ry="6.8" fill="#17283a"/><ellipse cx="102" cy="76" rx="5.2" ry="6.8" fill="#17283a"/>
-    <circle cx="76" cy="73.5" r="2.2" fill="#fff"/><circle cx="104" cy="73.5" r="2.2" fill="#fff"/>
-    <path d="M66 65Q74 60 82 65M94 65Q102 60 110 65" fill="none" stroke="${p.hair}" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M88 80Q83 88 88 90" fill="none" stroke="#bd8063" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M79 97Q88 104 97 97" fill="none" stroke="#a6534b" stroke-width="3" stroke-linecap="round"/>
-    <ellipse cx="64" cy="90" rx="7" ry="4" fill="#f28f86" opacity=".3"/><ellipse cx="112" cy="90" rx="7" ry="4" fill="#f28f86" opacity=".3"/>
-    <!-- couvre-chef / identité visuelle -->
-    ${pirate ? `<path d="M47 61Q88 40 129 61L120 74Q88 64 56 74Z" fill="#22263a" stroke="#f1bf59" stroke-width="4"/><path d="M47 57Q88 20 129 57L120 65H56Z" fill="#25263a" stroke="#f1bf59" stroke-width="4"/><path d="M88 43L96 54L88 64L80 54Z" fill="#fff0ce"/><circle cx="88" cy="54" r="2.5" fill="#f1bf59"/>` : ""}
-    ${cyber ? `<path d="M47 65Q88 20 129 65L119 78Q88 53 57 78Z" fill="#1d3150" stroke="#5af0dc" stroke-width="4.5"/><path d="M57 76H119" stroke="#8affef" stroke-width="5.5" stroke-linecap="round"/><path d="M67 79H109" stroke="#162b46" stroke-width="2.5"/><circle cx="88" cy="51" r="5.5" fill="#b68aff" stroke="#e8dcff" stroke-width="2"/><path d="M57 84L68 81M119 84L108 81" stroke="#5af0dc" stroke-width="2.5"/>` : ""}
-    ${marine ? `<path d="M46 59Q88 27 130 59L120 69H56Z" fill="#fff9e9" stroke="#397e9d" stroke-width="4"/><path d="M45 66Q88 53 131 66L126 76Q88 67 50 76Z" fill="#327c9c" stroke="#1b526e" stroke-width="2"/><path d="M88 40V58" stroke="#e5c27b" stroke-width="3"/>` : ""}
-    ${!pirate&&!cyber&&!marine ? `<path d="M46 58Q88 26 130 58L120 68H56Z" fill="${p.cap}" stroke="#718a98" stroke-width="3.5"/><path d="M44 66Q88 53 132 66L127 76Q88 68 49 76Z" fill="#267b9d" stroke="#174c69" stroke-width="3"/><path d="M60 59Q88 46 116 59" fill="none" stroke="#fff" stroke-width="2.5" opacity=".8"/>` : ""}
+    <ellipse cx="88" cy="215" rx="45" ry="5" fill="#061827" opacity=".3" filter="url(#soft)"/>
+    <!-- silhouette compacte de mascotte -->
+    <path d="M47 132Q52 111 75 108H101Q124 111 129 132L143 210H33Z" fill="url(#jacket)" stroke="#10283c" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M64 119L88 145L112 119L126 137L113 178H63L50 137Z" fill="${marine?"#fff8e9":p.coat}" stroke="${p.trim}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M78 144H98L106 207H70Z" fill="${p.accent}" stroke="${p.dark}" stroke-width="3"/>
+    <path d="M88 151V196" stroke="#fff" stroke-width="3" opacity=".35"/>
+    <path d="M47 137Q30 148 34 174L49 185Q60 185 63 174L55 162L65 148M129 137Q146 148 142 174L127 185Q116 185 113 174L121 162L111 148" fill="url(#skin)" stroke="#9e684e" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M53 181Q88 193 123 181" fill="none" stroke="url(#gold)" stroke-width="5"/>
+    <circle cx="88" cy="164" r="8" fill="url(#gold)" stroke="#795d39" stroke-width="2.5"/><path d="M88 158V170M82 164H94" stroke="#795d39" stroke-width="2"/>
+    <!-- tête large, joues et expression lisibles à petite taille -->
+    <path d="M62 104V119Q88 137 114 119V104Z" fill="url(#skin)" stroke="#a56e50" stroke-width="2"/>
+    <circle cx="49" cy="76" r="12" fill="url(#skin)" stroke="#a56e50" stroke-width="3"/>
+    <circle cx="127" cy="76" r="12" fill="url(#skin)" stroke="#a56e50" stroke-width="3"/>
+    <ellipse cx="88" cy="76" rx="42" ry="49" fill="url(#skin)" stroke="#8e604b" stroke-width="4"/>
+    <path d="M47 75Q42 35 88 27Q134 35 129 75Q118 55 96 55Q67 51 47 75Z" fill="${p.hair}"/>
+    <path d="M58 91Q66 100 77 96M99 96Q110 100 118 91" fill="none" stroke="#d18d6d" stroke-width="2.5" opacity=".65"/>
+    <ellipse cx="73" cy="76" rx="6" ry="8" fill="#17283a"/><ellipse cx="103" cy="76" rx="6" ry="8" fill="#17283a"/>
+    <circle cx="75" cy="73" r="2.6" fill="#fff"/><circle cx="105" cy="73" r="2.6" fill="#fff"/>
+    <path d="M63 63Q73 57 82 63M94 63Q103 57 113 63" fill="none" stroke="${p.hair}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M88 81Q82 90 88 92" fill="none" stroke="#bd8063" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M77 101Q88 111 99 101" fill="none" stroke="#a6534b" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="61" cy="91" rx="8" ry="5" fill="#f28f86" opacity=".34"/><ellipse cx="115" cy="91" rx="8" ry="5" fill="#f28f86" opacity=".34"/>
+    <!-- couvre-chef iconique par personnage -->
+    ${pirate ? `<path d="M42 59Q88 35 134 59L122 74Q88 64 54 74Z" fill="#22263a" stroke="#f1bf59" stroke-width="4"/><path d="M43 57Q88 12 133 57L122 66H54Z" fill="#25263a" stroke="#f1bf59" stroke-width="4"/><path d="M88 39L98 53L88 64L78 53Z" fill="#fff0ce"/><circle cx="88" cy="52" r="3" fill="#f1bf59"/>` : ""}
+    ${cyber ? `<path d="M43 66Q88 18 133 66L122 81Q88 54 54 81Z" fill="#1d3150" stroke="#5af0dc" stroke-width="5"/><path d="M54 78H122" stroke="#8affef" stroke-width="7" stroke-linecap="round"/><path d="M66 79H110" stroke="#162b46" stroke-width="3"/><circle cx="88" cy="50" r="6" fill="#b68aff" stroke="#e8dcff" stroke-width="2"/>` : ""}
+    ${marine ? `<path d="M42 59Q88 26 134 59L122 70H54Z" fill="#fff9e9" stroke="#397e9d" stroke-width="4"/><path d="M40 68Q88 53 136 68L129 79Q88 68 47 79Z" fill="#327c9c" stroke="#1b526e" stroke-width="3"/><path d="M88 39V58" stroke="#e5c27b" stroke-width="3"/>` : ""}
+    ${!pirate&&!cyber&&!marine ? `<path d="M42 59Q88 25 134 59L122 70H54Z" fill="#f5f2e8" stroke="#718a98" stroke-width="4"/><path d="M40 68Q88 53 136 68L129 79Q88 69 47 79Z" fill="#267b9d" stroke="#174c69" stroke-width="3"/><path d="M62 58Q88 46 114 58" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/><path d="M82 55L88 49L94 55L88 61Z" fill="#287da1"/>` : ""}
+    <!-- détails de matière et lumière -->
+    <path d="M53 137L65 150M123 137L111 150" stroke="#fff" stroke-width="4" opacity=".3" stroke-linecap="round"/>
+    <path d="M48 204Q88 214 128 204" fill="none" stroke="#fff" stroke-width="3" opacity=".18"/>
     </svg>`;
   }
   function boat(kind) {
