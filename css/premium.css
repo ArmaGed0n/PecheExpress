@@ -468,3 +468,19 @@ button,.icon-btn,.btn-main,.buy-btn,.filter-btn,.inv-tab,.pf-pick{-webkit-tap-hi
 #skins-items .inv-note{color:#c0d8e6;line-height:1.5}
 button:disabled,.buy-btn:disabled{filter:grayscale(.45);opacity:.58;box-shadow:none}
 @media(max-width:380px){#top-buttons .icon-btn,.icon-btn{border-radius:13px}#action-btn-container .btn-main,.btn-main{min-height:60px;border-radius:16px}}
+
+
+/* 1.0.44 — finition tactile et présentation des équipements */
+:root{--px-gold:#ffd477;--px-sea:#43c9ed;--px-deep:#08243a}
+.modal{backdrop-filter:blur(8px)}
+.modal-header{box-shadow:0 5px 16px rgba(0,0,0,.2)}
+.modal-body{scrollbar-color:rgba(91,205,232,.55) rgba(4,17,31,.35)}
+#skins-items .inv-grid{gap:12px}
+#skins-items .inv-grid>*{border-radius:18px;overflow:hidden}
+#skins-items .inv-preview{min-height:112px;display:flex;align-items:center;justify-content:center;padding:12px}
+#skins-items .inv-preview img{max-width:100%;max-height:104px;object-fit:contain;filter:drop-shadow(0 7px 6px rgba(0,0,0,.35))}
+#skins-items .inv-grid .item-name,#shop-items .cs .item-name{color:#fff2d1;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+#skins-items .inv-grid button,#shop-items button,.modal button{touch-action:manipulation}
+#skins-items .inv-grid>*:focus-visible,#top-buttons button:focus-visible,#action-btn:focus-visible,.modal button:focus-visible{outline:3px solid #fff0b5;outline-offset:3px}
+#action-btn-container .btn-main{letter-spacing:.045em}
+#top-buttons .icon-btn img,.title-ic,.bag-btn img{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
