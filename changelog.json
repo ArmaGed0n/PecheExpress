@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.0.40",
+    "date": "2026-12-19",
+    "notes": [
+      "Refonte des personnages 2D : silhouettes plus lisibles, visages expressifs, vêtements mieux structurés, ombrages doux et accessoires différenciés pour les pêcheurs classique, pirate, cyber et marin.",
+      "Finitions visuelles des portraits et avatars, sans modification du gameplay ni des données de sauvegarde.",
+      "Version de l’application et cache du service worker mis à jour en 1.0.40."
+    ]
+  },
+  {
     "version": "1.0.39",
     "date": "2026-12-15",
     "notes": [
