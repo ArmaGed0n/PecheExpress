@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.0.41",
+    "date": "2026-12-19",
+    "notes": [
+      "Nouvelle direction artistique 2D style jeu mobile : personnages plus expressifs, silhouettes plus lisibles, vêtements et accessoires colorés avec contours et ombrages doux.",
+      "Bateaux retravaillés avec coque, pont et assise centrale plus lisibles ; pêcheur agrandi et replacé pour être visuellement installé dans l’embarcation, canne réalignée sur la main.",
+      "Aucune modification des mécaniques de pêche, de la progression ou des sauvegardes. Mise à jour du cache et des métadonnées en 1.0.41."
+    ]
+  },
+  {
     "version": "1.0.40",
     "date": "2026-12-19",
     "notes": [

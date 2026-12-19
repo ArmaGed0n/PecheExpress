@@ -436,3 +436,13 @@ button:focus-visible, [role="button"]:focus-visible, input:focus-visible, textar
   object-fit: contain;
   filter: drop-shadow(0 5px 5px rgba(0,0,0,.24));
 }
+
+
+/* 1.0.41 — sprites mascottes et aperçu des équipements */
+#inventory-modal .item-card img,
+#profile-modal .avatar-preview img,
+#profile-modal .profile-avatar img {
+  object-fit: contain;
+  image-rendering: auto;
+  filter: drop-shadow(0 6px 5px rgba(0,0,0,.24));
+}

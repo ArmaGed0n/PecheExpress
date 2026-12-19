@@ -9,87 +9,98 @@
     return im;
   }
   function character(kind) {
-    var cfg = {
-      char_classic: {coat:"#176b83",trim:"#e7c77f",accent:"#d65c42",skin:"#e8b98e",hair:"#594331"},
-      char_pirate: {coat:"#26364e",trim:"#d6a64f",accent:"#b94742",skin:"#dca77e",hair:"#30263a"},
-      char_cyber: {coat:"#24334d",trim:"#56e0d1",accent:"#a46cff",skin:"#d9ad91",hair:"#342b43"},
-      char_marin: {coat:"#e8e8dc",trim:"#2c7595",accent:"#d95e50",skin:"#e8b98e",hair:"#594331"}
-    }[kind] || {coat:"#176b83",trim:"#e7c77f",accent:"#d65c42",skin:"#e8b98e",hair:"#594331"};
+    var p = {
+      char_classic:{coat:"#167b96",dark:"#12445e",trim:"#ffd36e",accent:"#f36f4f",skin:"#f4c49b",hair:"#4a3028",cap:"#f5f2e8"},
+      char_pirate:{coat:"#33405d",dark:"#1c263d",trim:"#f5bd54",accent:"#cf4c55",skin:"#e8b18b",hair:"#302331",cap:"#29263b"},
+      char_cyber:{coat:"#293c5c",dark:"#172b45",trim:"#5af0dc",accent:"#a477ff",skin:"#edbd9c",hair:"#302c49",cap:"#1d3451"},
+      char_marin:{coat:"#f4f1e7",dark:"#b9d1d6",trim:"#327e9e",accent:"#e96b58",skin:"#f4c49b",hair:"#4a3028",cap:"#f8f6eb"}
+    }[kind] || {coat:"#167b96",dark:"#12445e",trim:"#ffd36e",accent:"#f36f4f",skin:"#f4c49b",hair:"#4a3028",cap:"#f5f2e8"};
     var pirate=kind==="char_pirate", cyber=kind==="char_cyber", marine=kind==="char_marin";
-    var uniform = marine ? "#f5f2e7" : cfg.coat;
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="176" height="224" viewBox="0 0 176 224" role="img">
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="176" height="224" viewBox="0 0 176 224">
     <defs>
-      <linearGradient id="skin" x1="0" y1="0" x2="0.15" y2="1"><stop stop-color="#ffe0bd"/><stop offset="1" stop-color="${cfg.skin}"/></linearGradient>
-      <linearGradient id="jacket" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${cfg.coat}"/><stop offset="1" stop-color="#101e31"/></linearGradient>
-      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3c9"/><stop offset="1" stop-color="${cfg.trim}"/></linearGradient>
-      <linearGradient id="boot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d89a5c"/><stop offset="1" stop-color="#75452f"/></linearGradient>
-      <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3"/></filter>
+      <linearGradient id="face" x2=".15" y2="1"><stop stop-color="#ffe2c4"/><stop offset="1" stop-color="${p.skin}"/></linearGradient>
+      <linearGradient id="shirt" x2="0" y2="1"><stop stop-color="${p.coat}"/><stop offset="1" stop-color="${p.dark}"/></linearGradient>
+      <linearGradient id="boot" x2="0" y2="1"><stop stop-color="#dca56d"/><stop offset="1" stop-color="#70452e"/></linearGradient>
+      <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3"/></filter>
     </defs>
-    <ellipse cx="88" cy="216" rx="43" ry="5" fill="#071525" opacity=".34" filter="url(#softShadow)"/>
-    <path d="M66 169L62 203Q61 208 68 209H82L87 177Z" fill="#26364a" stroke="#101c2b" stroke-width="3"/>
-    <path d="M91 177L94 209H109Q116 208 113 201L108 169Z" fill="#26364a" stroke="#101c2b" stroke-width="3"/>
-    <path d="M61 202Q72 199 84 204L85 214H55Q54 207 61 202Z" fill="url(#boot)" stroke="#5d402e" stroke-width="3"/>
-    <path d="M94 204Q106 199 116 203Q122 207 119 214H93Z" fill="url(#boot)" stroke="#5d402e" stroke-width="3"/>
-    <path d="M61 208H82M99 208H116" stroke="#f4d29a" stroke-width="2" opacity=".7"/>
-    <path d="M54 126Q34 131 31 153Q29 170 45 178Q53 180 58 169L52 160Q46 155 52 146L65 143Z" fill="url(#skin)" stroke="#9d684e" stroke-width="3"/>
-    <path d="M122 126Q142 131 145 153Q147 170 131 178Q123 180 118 169L124 160Q130 155 124 146L111 143Z" fill="url(#skin)" stroke="#9d684e" stroke-width="3"/>
-    <path d="M36 164Q42 170 50 164M140 164Q134 170 126 164" fill="none" stroke="#9d684e" stroke-width="2" opacity=".7"/>
-    <path d="M55 116Q65 108 77 108H99Q112 109 121 117L132 181Q112 193 88 193Q64 193 44 181Z" fill="url(#jacket)" stroke="#0a1a2a" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M70 113L88 144L106 113L119 126L105 164H71L57 126Z" fill="${uniform}" stroke="${cfg.trim}" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M79 143H97L104 188H72Z" fill="${cfg.accent}" stroke="#14283b" stroke-width="2"/>
-    <path d="M88 148V181" stroke="#fff1d2" stroke-width="2" opacity=".55"/>
-    <circle cx="88" cy="158" r="6.5" fill="url(#gold)" stroke="#795b34" stroke-width="2"/>
-    <path d="M88 154V162M84 158H92" stroke="#78582e" stroke-width="1.5"/>
-    <path d="M56 133L67 143M120 133L109 143" stroke="${cfg.trim}" stroke-width="3" stroke-linecap="round"/>
-    <path d="M55 120Q65 112 74 112L88 139L70 133Z" fill="${cfg.trim}" opacity=".95"/>
-    <path d="M121 120Q111 112 102 112L88 139L106 133Z" fill="${cfg.trim}" opacity=".95"/>
-    <path d="M58 123L69 130M118 123L107 130" stroke="#fff4d5" stroke-width="2" opacity=".65"/>
-    <path d="M78 106V119Q88 127 98 119V105Z" fill="url(#skin)" stroke="#a56d50" stroke-width="2"/>
-    <circle cx="51" cy="78" r="8" fill="url(#skin)" stroke="#9d684e" stroke-width="2"/>
-    <circle cx="125" cy="78" r="8" fill="url(#skin)" stroke="#9d684e" stroke-width="2"/>
-    <ellipse cx="88" cy="77" rx="36" ry="43" fill="url(#skin)" stroke="#9d684e" stroke-width="3"/>
-    <path d="M54 75Q55 39 88 35Q121 39 122 75Q111 58 89 59Q68 57 54 75Z" fill="${cfg.hair}"/>
-    <path d="M60 88Q67 96 76 94M100 94Q109 96 116 88" fill="none" stroke="#c58d6b" stroke-width="2" opacity=".55"/>
-    <ellipse cx="75" cy="78" rx="4.1" ry="5.3" fill="#172334"/><ellipse cx="101" cy="78" rx="4.1" ry="5.3" fill="#172334"/>
-    <circle cx="76.5" cy="76" r="1.7" fill="#fff"/><circle cx="102.5" cy="76" r="1.7" fill="#fff"/>
-    <path d="M68 68Q75 64 81 68M95 68Q102 64 108 68" fill="none" stroke="${cfg.hair}" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M87 82Q83 90 88 91" fill="none" stroke="#b87961" stroke-width="2" stroke-linecap="round"/>
-    <path d="M81 98Q88 103 95 98" fill="none" stroke="#9b5b4b" stroke-width="2.5" stroke-linecap="round"/>
-    <ellipse cx="66" cy="91" rx="5" ry="3" fill="#ef9b8c" opacity=".24"/><ellipse cx="110" cy="91" rx="5" ry="3" fill="#ef9b8c" opacity=".24"/>
-    ${pirate ? `<path d="M51 62Q88 44 125 62L117 74Q88 64 59 74Z" fill="#24283a" stroke="#c89a4d" stroke-width="4"/><path d="M50 57Q88 23 126 57L119 64H57Z" fill="#22283a" stroke="#c89a4d" stroke-width="4"/><path d="M88 45L94 54L88 63L82 54Z" fill="#f3e5c8"/><circle cx="88" cy="54" r="2" fill="#c89a4d"/>` : ""}
-    ${cyber ? `<path d="M49 66Q88 24 127 66L118 77Q88 54 58 77Z" fill="#1b2e49" stroke="#53e5d7" stroke-width="4"/><path d="M59 76H117" stroke="#70fff0" stroke-width="5" stroke-linecap="round"/><path d="M70 78H106" stroke="#1b2940" stroke-width="2"/><circle cx="88" cy="54" r="5" fill="#b28aff" stroke="#e0cfff" stroke-width="1.5"/><path d="M61 83L69 80M115 83L107 80" stroke="#53e5d7" stroke-width="2"/>` : ""}
-    ${marine ? `<path d="M48 59Q88 32 128 59L119 68H57Z" fill="#f7f4e9" stroke="#367c99" stroke-width="4"/><path d="M47 65Q88 55 129 65L125 74Q88 67 51 74Z" fill="#347b9a"/><path d="M88 43V58" stroke="#d6b56c" stroke-width="3"/>` : ""}
-    ${!pirate && !cyber && !marine ? `<path d="M48 58Q88 28 128 58L119 67H57Z" fill="#f4f1e7" stroke="#6b8795" stroke-width="3"/><path d="M46 65Q88 54 130 65L126 74Q88 67 50 74Z" fill="#276d91" stroke="#173c59" stroke-width="3"/><path d="M62 59Q88 48 114 59" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/>` : ""}
-    <path d="M48 177Q88 190 128 177" fill="none" stroke="${cfg.trim}" stroke-width="3" opacity=".9"/>
-    <path d="M57 184L70 188M119 184L106 188" stroke="#fff" stroke-width="2" opacity=".22"/>
+    <ellipse cx="88" cy="215" rx="43" ry="5" fill="#061827" opacity=".28" filter="url(#shadow)"/>
+    <!-- jambes et chaussures, légèrement écartées pour une assise stable -->
+    <path d="M66 166L62 198Q61 204 68 205H82L87 174Z" fill="#26394d" stroke="#14283b" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M91 174L94 205H108Q116 204 113 198L108 166Z" fill="#26394d" stroke="#14283b" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M60 198Q72 195 84 201L85 213H54Q53 205 60 198Z" fill="url(#boot)" stroke="#65412d" stroke-width="3"/>
+    <path d="M94 201Q106 195 117 199Q123 205 120 213H93Z" fill="url(#boot)" stroke="#65412d" stroke-width="3"/>
+    <path d="M60 207H82M99 207H116" stroke="#ffe0a6" stroke-width="2.5" opacity=".8"/>
+    <!-- bras derrière le torse, mains visibles sur les côtés -->
+    <path d="M54 119Q34 124 30 148Q27 164 43 172Q52 176 59 164L53 154Q47 149 53 140L66 139Z" fill="url(#face)" stroke="#9e684e" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M122 119Q142 124 146 148Q149 164 133 172Q124 176 117 164L123 154Q129 149 123 140L110 139Z" fill="url(#face)" stroke="#9e684e" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M38 160Q45 166 51 160M138 160Q131 166 125 160" fill="none" stroke="#c98765" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- veste courte et volumineuse -->
+    <path d="M54 113Q65 103 77 104H99Q113 104 122 114L132 178Q111 190 88 190Q65 190 44 178Z" fill="url(#shirt)" stroke="#14283b" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M68 109L88 141L108 109L121 124L108 161H68L55 124Z" fill="${marine?"#f8f4e8":p.coat}" stroke="${p.trim}" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M78 141H98L104 184H72Z" fill="${p.accent}" stroke="${p.dark}" stroke-width="3"/>
+    <path d="M88 147V177" stroke="#fff4d8" stroke-width="2.5" opacity=".6"/>
+    <path d="M58 120L70 132L77 139M118 120L106 132L99 139" fill="none" stroke="#fff4d8" stroke-width="3" opacity=".65"/>
+    <path d="M57 116Q69 108 77 108L88 137L68 132Z" fill="${p.trim}" stroke="${p.dark}" stroke-width="2"/>
+    <path d="M119 116Q107 108 99 108L88 137L108 132Z" fill="${p.trim}" stroke="${p.dark}" stroke-width="2"/>
+    <circle cx="88" cy="157" r="7" fill="#fff0bd" stroke="#7b603a" stroke-width="2.5"/><path d="M88 152V162M83 157H93" stroke="#7b603a" stroke-width="1.8"/>
+    <path d="M51 177Q88 189 125 177" fill="none" stroke="${p.trim}" stroke-width="3.5" opacity=".9"/>
+    <!-- cou, oreilles et grande tête expressive -->
+    <path d="M77 101V118Q88 128 99 118V101Z" fill="url(#face)" stroke="#a56e50" stroke-width="2.5"/>
+    <circle cx="51" cy="75" r="10" fill="url(#face)" stroke="#a56e50" stroke-width="2.5"/><circle cx="125" cy="75" r="10" fill="url(#face)" stroke="#a56e50" stroke-width="2.5"/>
+    <ellipse cx="88" cy="75" rx="38" ry="44" fill="url(#face)" stroke="#a56e50" stroke-width="3.5"/>
+    <path d="M51 73Q49 35 88 31Q127 35 125 73Q116 57 99 56Q72 53 51 73Z" fill="${p.hair}"/>
+    <path d="M58 86Q65 93 75 91M101 91Q111 93 118 86" fill="none" stroke="#d49470" stroke-width="2.5" opacity=".55"/>
+    <ellipse cx="74" cy="76" rx="5.2" ry="6.8" fill="#17283a"/><ellipse cx="102" cy="76" rx="5.2" ry="6.8" fill="#17283a"/>
+    <circle cx="76" cy="73.5" r="2.2" fill="#fff"/><circle cx="104" cy="73.5" r="2.2" fill="#fff"/>
+    <path d="M66 65Q74 60 82 65M94 65Q102 60 110 65" fill="none" stroke="${p.hair}" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M88 80Q83 88 88 90" fill="none" stroke="#bd8063" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M79 97Q88 104 97 97" fill="none" stroke="#a6534b" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="64" cy="90" rx="7" ry="4" fill="#f28f86" opacity=".3"/><ellipse cx="112" cy="90" rx="7" ry="4" fill="#f28f86" opacity=".3"/>
+    <!-- couvre-chef / identité visuelle -->
+    ${pirate ? `<path d="M47 61Q88 40 129 61L120 74Q88 64 56 74Z" fill="#22263a" stroke="#f1bf59" stroke-width="4"/><path d="M47 57Q88 20 129 57L120 65H56Z" fill="#25263a" stroke="#f1bf59" stroke-width="4"/><path d="M88 43L96 54L88 64L80 54Z" fill="#fff0ce"/><circle cx="88" cy="54" r="2.5" fill="#f1bf59"/>` : ""}
+    ${cyber ? `<path d="M47 65Q88 20 129 65L119 78Q88 53 57 78Z" fill="#1d3150" stroke="#5af0dc" stroke-width="4.5"/><path d="M57 76H119" stroke="#8affef" stroke-width="5.5" stroke-linecap="round"/><path d="M67 79H109" stroke="#162b46" stroke-width="2.5"/><circle cx="88" cy="51" r="5.5" fill="#b68aff" stroke="#e8dcff" stroke-width="2"/><path d="M57 84L68 81M119 84L108 81" stroke="#5af0dc" stroke-width="2.5"/>` : ""}
+    ${marine ? `<path d="M46 59Q88 27 130 59L120 69H56Z" fill="#fff9e9" stroke="#397e9d" stroke-width="4"/><path d="M45 66Q88 53 131 66L126 76Q88 67 50 76Z" fill="#327c9c" stroke="#1b526e" stroke-width="2"/><path d="M88 40V58" stroke="#e5c27b" stroke-width="3"/>` : ""}
+    ${!pirate&&!cyber&&!marine ? `<path d="M46 58Q88 26 130 58L120 68H56Z" fill="${p.cap}" stroke="#718a98" stroke-width="3.5"/><path d="M44 66Q88 53 132 66L127 76Q88 68 49 76Z" fill="#267b9d" stroke="#174c69" stroke-width="3"/><path d="M60 59Q88 46 116 59" fill="none" stroke="#fff" stroke-width="2.5" opacity=".8"/>` : ""}
     </svg>`;
   }
   function boat(kind) {
     var c = {
-      boat:"#287f9b", boat_pneu:"#d8e2df", boat_viking:"#8e4d32", boat_pirate:"#26384d",
-      boat_neon:"#176d79", boat_gold:"#9a7137", boat_fantome:"#536c83", boat_chalutier:"#416b79",
-      boat_kayak:"#d36b38", boat_voilier:"#3e7791"
+      boat:"#287f9b",boat_pneu:"#d8e2df",boat_viking:"#8e4d32",boat_pirate:"#26384d",
+      boat_neon:"#176d79",boat_gold:"#9a7137",boat_fantome:"#536c83",boat_chalutier:"#416b79",
+      boat_kayak:"#d36b38",boat_voilier:"#3e7791"
     }[kind] || "#287f9b";
-    var accent = kind === "boat_gold" ? "#f3d28b" : kind === "boat_neon" ? "#6effe2" : kind === "boat_pirate" ? "#d5a45c" : "#e8d4a7";
-    var sail = kind === "boat_voilier" || kind === "boat_viking";
-    var duck = kind === "boat_duck";
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 200">
-    <defs><linearGradient id="h" x2="0" y2="1"><stop stop-color="#${c.slice(1)}"/><stop offset="1" stop-color="#102c42"/></linearGradient><linearGradient id="deck" x2="0" y2="1"><stop stop-color="#f1dfb8"/><stop offset="1" stop-color="#a77c4e"/></linearGradient></defs>
-    <ellipse cx="220" cy="179" rx="178" ry="11" fill="#061523" opacity=".35"/>
-    <path d="M34 111Q66 163 156 171H293Q381 164 414 105Q391 187 292 191H154Q62 183 34 111Z" fill="#0b2638" stroke="#071a2a" stroke-width="8"/>
-    <path d="M29 91Q126 119 220 116Q331 114 419 82Q398 153 300 164H147Q57 150 29 91Z" fill="url(#h)" stroke="${accent}" stroke-width="8"/>
-    <path d="M55 97Q146 130 255 124Q333 120 389 97" fill="none" stroke="#f8f2df" stroke-width="7" opacity=".8"/>
-    <path d="M137 119Q159 92 197 99L221 132H143Z" fill="url(#deck)" stroke="#704e37" stroke-width="5"/>
-    <path d="M154 104V77Q154 66 166 66H207Q220 66 220 80V119" fill="#d9e7e8" stroke="#536f7e" stroke-width="5"/>
-    <path d="M162 78H211M162 93H211" stroke="#6b91a0" stroke-width="4"/>
-    ${sail ? `<path d="M225 105V16" stroke="#624a36" stroke-width="8"/><path d="M219 24L219 96L144 92Z" fill="#f1e8d1" stroke="#9c8765" stroke-width="4"/><path d="M232 30L232 94L300 91Z" fill="#d6b66e" stroke="#8b7149" stroke-width="4"/>` : ""}
-    ${kind === "boat_chalutier" ? `<path d="M282 92V35H354V95M285 43L351 43M292 50L344 86" fill="none" stroke="#d7e3df" stroke-width="7"/><path d="M354 44L392 83" stroke="#d7e3df" stroke-width="5"/>` : ""}
-    ${kind === "boat_kayak" ? `<path d="M61 112Q180 91 376 103" fill="none" stroke="#ffe0a2" stroke-width="6"/><ellipse cx="221" cy="109" rx="28" ry="9" fill="#102c42"/>` : ""}
-    ${kind === "boat_fantome" ? `<path d="M76 104Q115 67 150 104Q185 55 223 103Q269 60 302 102Q348 70 384 98" fill="none" stroke="#8df9e6" stroke-width="6" opacity=".75"/>` : ""}
-    ${kind === "boat_gold" ? `<path d="M70 108Q220 145 380 100" fill="none" stroke="#fff0b3" stroke-width="9"/><circle cx="224" cy="110" r="11" fill="#ffe5a0"/>` : ""}
-    ${kind === "boat_neon" ? `<path d="M45 103Q220 148 401 94" fill="none" stroke="#75fff0" stroke-width="5" opacity=".9"/><circle cx="220" cy="112" r="34" fill="none" stroke="#53f7e0" stroke-width="3" opacity=".5"/>` : ""}
-    ${duck ? '<circle cx="365" cy="63" r="31" fill="#ffd43b" stroke="#a56b12" stroke-width="7"/><path d="M385 65Q420 58 429 76Q410 93 383 82Z" fill="#ff8a24" stroke="#a84f13" stroke-width="5"/><circle cx="373" cy="53" r="5" fill="#172033"/>' : ""}
-    <path d="M69 137Q150 157 281 155" fill="none" stroke="${accent}" stroke-width="4" opacity=".8"/>
+    var accent=kind==="boat_gold"?"#ffe09a":kind==="boat_neon"?"#73ffe6":kind==="boat_pirate"?"#e8b75f":"#f5dfb1";
+    var sail=kind==="boat_voilier"||kind==="boat_viking",duck=kind==="boat_duck";
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="448" height="200" viewBox="0 0 448 200">
+    <defs>
+      <linearGradient id="hull" x2="0" y2="1"><stop stop-color="${c}"/><stop offset=".58" stop-color="${c}"/><stop offset="1" stop-color="#10283b"/></linearGradient>
+      <linearGradient id="deck" x2="0" y2="1"><stop stop-color="#ffe9bf"/><stop offset="1" stop-color="#b77d4e"/></linearGradient>
+      <linearGradient id="trim" x2="0" y2="1"><stop stop-color="#fff5d5"/><stop offset="1" stop-color="${accent}"/></linearGradient>
+      <filter id="boatShadow" x="-20%" y="-30%" width="140%" height="170%"><feGaussianBlur stdDeviation="5"/></filter>
+    </defs>
+    <ellipse cx="224" cy="181" rx="177" ry="10" fill="#061827" opacity=".32" filter="url(#boatShadow)"/>
+    <!-- coque épaisse et lisible -->
+    <path d="M25 92Q105 126 224 126Q344 126 423 91Q400 173 314 184H134Q48 173 25 92Z" fill="#0b2638" stroke="#071a2a" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M30 79Q110 111 224 112Q338 112 418 79Q396 145 315 158H133Q52 145 30 79Z" fill="url(#hull)" stroke="${accent}" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M44 86Q129 119 224 119Q319 119 404 86" fill="none" stroke="#fff8e6" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+    <!-- pont et assise centrale : le personnage est centré dessus -->
+    <path d="M130 105Q224 91 318 105L304 132Q224 145 144 132Z" fill="url(#deck)" stroke="#6f5038" stroke-width="5"/>
+    <path d="M164 105V83Q164 76 173 76H275Q284 76 284 83V105" fill="#dcecf0" stroke="#536f7e" stroke-width="5"/>
+    <path d="M174 84H274M174 94H274" stroke="#7395a2" stroke-width="3.5"/>
+    <path d="M151 110H297" stroke="#fff4d5" stroke-width="4" opacity=".7"/>
+    <path d="M188 126Q224 137 260 126" fill="none" stroke="#805d3c" stroke-width="4" opacity=".65"/>
+    <!-- quille, bordage et reflets -->
+    <path d="M61 145Q145 170 224 169Q303 170 387 145" fill="none" stroke="#071a2a" stroke-width="7" opacity=".55"/>
+    <path d="M80 151Q224 180 368 151" fill="none" stroke="${accent}" stroke-width="4" opacity=".9"/>
+    <path d="M64 99Q88 122 120 129M384 99Q360 122 328 129" fill="none" stroke="#fff" stroke-width="3" opacity=".35"/>
+    ${sail ? `<path d="M224 91V14" stroke="#654a35" stroke-width="8" stroke-linecap="round"/><path d="M216 20L216 88L151 84Z" fill="#fff1d2" stroke="#a48a61" stroke-width="4"/><path d="M232 25L232 88L297 84Z" fill="#e0b967" stroke="#8b7149" stroke-width="4"/><path d="M216 26L216 84" stroke="#fff" stroke-width="2" opacity=".55"/>` : ""}
+    ${kind==="boat_chalutier" ? `<path d="M316 82V29H376V89M320 38H372M326 47L365 78" fill="none" stroke="#dce9e8" stroke-width="7" stroke-linecap="round"/><path d="M376 36L406 72" stroke="#dce9e8" stroke-width="5"/>` : ""}
+    ${kind==="boat_kayak" ? `<path d="M47 103Q224 134 401 103" fill="none" stroke="#ffe0a2" stroke-width="6"/><ellipse cx="224" cy="108" rx="34" ry="10" fill="#102c42"/>` : ""}
+    ${kind==="boat_fantome" ? `<path d="M55 91Q90 57 126 91Q164 47 200 89Q241 48 278 89Q326 54 389 91" fill="none" stroke="#8df9e6" stroke-width="6" opacity=".8"/>` : ""}
+    ${kind==="boat_gold" ? `<path d="M54 103Q224 139 394 103" fill="none" stroke="#fff0b3" stroke-width="8"/><circle cx="224" cy="111" r="10" fill="#ffe5a0"/>` : ""}
+    ${kind==="boat_neon" ? `<path d="M38 101Q224 145 410 101" fill="none" stroke="#75fff0" stroke-width="5"/><circle cx="224" cy="110" r="32" fill="none" stroke="#53f7e0" stroke-width="3" opacity=".6"/>` : ""}
+    ${duck ? `<circle cx="374" cy="57" r="30" fill="#ffd43b" stroke="#a56b12" stroke-width="7"/><path d="M394 59Q425 51 433 70Q414 88 392 77Z" fill="#ff8a24" stroke="#a84f13" stroke-width="5"/><circle cx="382" cy="48" r="5" fill="#172033"/>` : ""}
+    <path d="M75 132Q224 159 373 132" fill="none" stroke="${accent}" stroke-width="3.5" opacity=".8"/>
     </svg>`;
   }
   var fish = {
