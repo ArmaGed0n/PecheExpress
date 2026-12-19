@@ -789,7 +789,8 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       }
 
       // pêcheur (176x224 px = 44x56 unités, origine -22,-62)
-      ctx.drawImage(charImg, boatX - 24, actorY - 66, 48, 60);
+      // Personnage en pose assise : base visuelle alignee sur le siege central du bateau.
+      ctx.drawImage(charImg, boatX - 23, actorY - 66, 46, 60);
 
       // canne : base dans la main, bout qui plie pendant le combat
       const baseX = boatX + 12.8, baseY = actorY - 22.5;
